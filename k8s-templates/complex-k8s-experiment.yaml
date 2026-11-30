@@ -1,0 +1,426 @@
+name: compartamos-k8s-experiment
+identity: compartamosk8sexperiment
+kind: ChaosExperimentTemplate
+apiVersion: litmuschaos.io/v1beta1
+spec:
+    infraType: KubernetesV2
+    faults:
+        - name: pod-network-latency-8g0
+          identity: pod-network-latency
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TARGET_WORKLOAD_KIND
+              value: deployment
+            - name: TOTAL_CHAOS_DURATION
+              value: 120
+            - name: NETWORK_LATENCY
+              value: 200ms
+            - name: POD_AFFECTED_PERCENTAGE
+              value: 25
+            - name: DESTINATION_HOSTS
+              value: <+input>
+            - name: TARGET_WORKLOAD_NAMESPACE
+              value: <+experiment.variables.namespace>
+            - name: TARGET_WORKLOAD_NAMES
+              value: <+experiment.variables.workload_name>
+          authEnabled: false
+        - name: pod-cpu-hog-03e
+          identity: pod-cpu-hog
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TARGET_WORKLOAD_KIND
+              value: deployment
+            - name: TOTAL_CHAOS_DURATION
+              value: 120
+            - name: CPU_LOAD
+              value: 80
+            - name: POD_AFFECTED_PERCENTAGE
+              value: 25
+            - name: TARGET_WORKLOAD_NAMESPACE
+              value: <+experiment.variables.namespace>
+            - name: TARGET_WORKLOAD_NAMES
+              value: <+experiment.variables.workload_name>
+          authEnabled: false
+        - name: pod-network-loss-1h2
+          identity: pod-network-loss
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TARGET_WORKLOAD_KIND
+              value: deployment
+            - name: TOTAL_CHAOS_DURATION
+              value: 120
+            - name: POD_AFFECTED_PERCENTAGE
+              value: 25
+            - name: NETWORK_PACKET_LOSS_PERCENTAGE
+              value: 30
+            - name: DESTINATION_HOSTS
+              value: <+input>
+            - name: TARGET_WORKLOAD_NAMESPACE
+              value: <+experiment.variables.namespace>
+            - name: TARGET_WORKLOAD_NAMES
+              value: <+experiment.variables.workload_name>
+          authEnabled: false
+        - name: pod-network-latency-4y8
+          identity: pod-network-latency
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TARGET_WORKLOAD_KIND
+              value: deployment
+            - name: TOTAL_CHAOS_DURATION
+              value: 120
+            - name: NETWORK_LATENCY
+              value: 200ms
+            - name: POD_AFFECTED_PERCENTAGE
+              value: 25
+            - name: DESTINATION_HOSTS
+              value: <+input>
+            - name: TARGET_WORKLOAD_NAMESPACE
+              value: <+experiment.variables.namespace>
+            - name: TARGET_WORKLOAD_NAMES
+              value: <+experiment.variables.workload_name>
+          authEnabled: false
+        - name: pod-memory-hog-gkb
+          identity: pod-memory-hog
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TARGET_WORKLOAD_KIND
+              value: deployment
+            - name: TOTAL_CHAOS_DURATION
+              value: 120
+            - name: NUMBER_OF_WORKERS
+              value: <+input>
+            - name: MEMORY_CONSUMPTION
+              value: <+input>
+            - name: POD_AFFECTED_PERCENTAGE
+              value: 25
+            - name: TARGET_WORKLOAD_NAMESPACE
+              value: <+experiment.variables.namespace>
+            - name: TARGET_WORKLOAD_NAMES
+              value: <+experiment.variables.workload_name>
+          authEnabled: false
+        - name: pod-io-stress-44p
+          identity: pod-io-stress
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TARGET_WORKLOAD_KIND
+              value: deployment
+            - name: TOTAL_CHAOS_DURATION
+              value: 120
+            - name: POD_AFFECTED_PERCENTAGE
+              value: 25
+            - name: FILESYSTEM_UTILIZATION_PERCENTAGE
+              value: 80
+            - name: TARGET_WORKLOAD_NAMESPACE
+              value: <+experiment.variables.namespace>
+            - name: TARGET_WORKLOAD_NAMES
+              value: <+experiment.variables.workload_name>
+          authEnabled: false
+        - name: pod-network-loss-0jz
+          identity: pod-network-loss
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TARGET_WORKLOAD_KIND
+              value: deployment
+            - name: TOTAL_CHAOS_DURATION
+              value: 120
+            - name: NETWORK_PACKET_LOSS_PERCENTAGE
+              value: 30
+            - name: POD_AFFECTED_PERCENTAGE
+              value: 25
+            - name: DESTINATION_HOSTS
+              value: <+input>
+            - name: TARGET_WORKLOAD_NAMESPACE
+              value: <+experiment.variables.namespace>
+            - name: TARGET_WORKLOAD_NAMES
+              value: <+experiment.variables.workload_name>
+          authEnabled: false
+        - name: container-kill-maf
+          identity: container-kill
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TARGET_WORKLOAD_KIND
+              value: deployment
+            - name: TOTAL_CHAOS_DURATION
+              value: 60
+            - name: CHAOS_INTERVAL
+              value: 60
+            - name: POD_AFFECTED_PERCENTAGE
+              value: 25
+            - name: TARGET_WORKLOAD_NAMESPACE
+              value: <+experiment.variables.namespace>
+            - name: TARGET_WORKLOAD_NAMES
+              value: <+experiment.variables.workload_name>
+          authEnabled: false
+        - name: time-chaos-oex
+          identity: time-chaos
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TARGET_WORKLOAD_KIND
+              value: deployment
+            - name: OFFSET
+              value: 300s
+            - name: POD_AFFECTED_PERCENTAGE
+              value: 25
+            - name: TOTAL_CHAOS_DURATION
+              value: 120
+            - name: TARGET_WORKLOAD_NAMESPACE
+              value: <+experiment.variables.namespace>
+            - name: TARGET_WORKLOAD_NAMES
+              value: <+experiment.variables.workload_name>
+          authEnabled: false
+        - name: pod-delete-9pq
+          identity: pod-delete
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TARGET_WORKLOAD_KIND
+              value: deployment
+            - name: TOTAL_CHAOS_DURATION
+              value: 60
+            - name: CHAOS_INTERVAL
+              value: 60
+            - name: POD_AFFECTED_PERCENTAGE
+              value: 25
+            - name: TARGET_WORKLOAD_NAMESPACE
+              value: <+experiment.variables.namespace>
+            - name: TARGET_WORKLOAD_NAMES
+              value: <+experiment.variables.workload_name>
+          authEnabled: false
+        - name: pod-autoscaler-o0n
+          identity: pod-autoscaler
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TARGET_WORKLOAD_KIND
+              value: deployment
+            - name: TOTAL_CHAOS_DURATION
+              value: 120
+            - name: REPLICA_COUNT
+              value: 2
+            - name: TARGET_WORKLOAD_NAMESPACE
+              value: <+experiment.variables.namespace>
+            - name: TARGET_WORKLOAD_NAMES
+              value: <+experiment.variables.workload_name>
+          authEnabled: false
+        - name: node-cpu-hog-llu
+          identity: node-cpu-hog
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TOTAL_CHAOS_DURATION
+              value: 120
+            - name: CPU_LOAD
+              value: 80
+            - name: NODE_CPU_CORE
+              value: <+input>
+          authEnabled: false
+        - name: node-memory-hog-r9p
+          identity: node-memory-hog
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TOTAL_CHAOS_DURATION
+              value: 120
+            - name: NUMBER_OF_WORKERS
+              value: <+input>
+            - name: MEMORY_CONSUMPTION_PERCENTAGE
+              value: 75
+          authEnabled: false
+        - name: node-drain-qaz
+          identity: node-drain
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TOTAL_CHAOS_DURATION
+              value: 180
+          authEnabled: false
+        - name: node-network-loss-64r
+          identity: node-network-loss
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TOTAL_CHAOS_DURATION
+              value: 60
+            - name: NETWORK_PACKET_LOSS_PERCENTAGE
+              value: 100
+          authEnabled: false
+        - name: node-network-loss-lqu
+          identity: node-network-loss
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: NODE_LABEL
+              value: <+input>
+            - name: NODES_AFFECTED_PERCENTAGE
+              value: 100
+            - name: TOTAL_CHAOS_DURATION
+              value: 60
+            - name: NETWORK_PACKET_LOSS_PERCENTAGE
+              value: 100
+          authEnabled: false
+        - name: pod-dns-error-2ud
+          identity: pod-dns-error
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: TARGET_WORKLOAD_KIND
+              value: deployment
+            - name: TOTAL_CHAOS_DURATION
+              value: 60
+            - name: POD_AFFECTED_PERCENTAGE
+              value: 25
+            - name: TRANSACTION_PERCENTAGE
+              value: 100
+            - name: TARGET_WORKLOAD_NAMESPACE
+              value: <+experiment.variables.namespace>
+            - name: TARGET_WORKLOAD_NAMES
+              value: <+experiment.variables.workload_name>
+          authEnabled: false
+    vertices:
+        - name: v-8h2
+          start:
+            faults:
+                - name: pod-network-latency-8g0
+          end: {}
+        - name: v-04h
+          start:
+            faults:
+                - name: pod-cpu-hog-03e
+          end:
+            faults:
+                - name: pod-network-latency-8g0
+        - name: v-1ik
+          start:
+            faults:
+                - name: pod-network-loss-1h2
+          end:
+            faults:
+                - name: pod-cpu-hog-03e
+        - name: v-4za
+          start:
+            faults:
+                - name: pod-network-latency-4y8
+          end:
+            faults:
+                - name: pod-network-loss-1h2
+        - name: v-glm
+          start:
+            faults:
+                - name: pod-memory-hog-gkb
+          end:
+            faults:
+                - name: pod-network-latency-4y8
+        - name: v-465
+          start:
+            faults:
+                - name: pod-io-stress-44p
+          end:
+            faults:
+                - name: pod-memory-hog-gkb
+        - name: v-0ld
+          start:
+            faults:
+                - name: pod-network-loss-0jz
+          end:
+            faults:
+                - name: pod-io-stress-44p
+        - name: v-mbx
+          start:
+            faults:
+                - name: container-kill-maf
+          end:
+            faults:
+                - name: pod-network-loss-0jz
+        - name: v-ogd
+          start:
+            faults:
+                - name: time-chaos-oex
+          end:
+            faults:
+                - name: container-kill-maf
+        - name: v-9qv
+          start:
+            faults:
+                - name: pod-delete-9pq
+          end:
+            faults:
+                - name: time-chaos-oex
+        - name: v-o21
+          start:
+            faults:
+                - name: pod-autoscaler-o0n
+          end:
+            faults:
+                - name: pod-delete-9pq
+        - name: v-lmq
+          start:
+            faults:
+                - name: node-cpu-hog-llu
+          end:
+            faults:
+                - name: pod-autoscaler-o0n
+        - name: v-rar
+          start:
+            faults:
+                - name: node-memory-hog-r9p
+          end:
+            faults:
+                - name: node-cpu-hog-llu
+        - name: v-qc0
+          start:
+            faults:
+                - name: node-drain-qaz
+          end:
+            faults:
+                - name: node-memory-hog-r9p
+        - name: v-65t
+          start:
+            faults:
+                - name: node-network-loss-64r
+          end:
+            faults:
+                - name: node-drain-qaz
+        - name: v-lrw
+          start:
+            faults:
+                - name: node-network-loss-lqu
+          end:
+            faults:
+                - name: node-network-loss-64r
+        - name: v-2ve
+          start:
+            faults:
+                - name: pod-dns-error-2ud
+          end:
+            faults:
+                - name: node-network-loss-lqu
+        - name: v-end
+          start: {}
+          end:
+            faults:
+                - name: pod-dns-error-2ud
+    cleanupPolicy: delete
+variables:
+    - name: namespace
+      value: <+input>
+      type: String
+      required: true
+    - name: workload_name
+      value: <+input>
+      type: String
+      required: true
+    - name: dynatrace_service_name
+      value: <+input>
+      type: String
+      required: true
+revision: v1
+isDefault: true
