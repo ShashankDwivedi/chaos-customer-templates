@@ -1,0 +1,183 @@
+name: compartamos-linux-template
+identity: compartamoslinuxtemplate
+kind: ChaosExperimentTemplate
+apiVersion: litmuschaos.io/v1beta1
+spec:
+    infraType: Linux
+    faults:
+        - name: linux-network-latency-8b0
+          identity: linux-network-latency
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: NETWORK_LATENCY
+              value: 50
+            - name: DURATION
+              value: "90"
+            - name: DESTINATION_HOSTS
+              value: <+input>
+          authEnabled: false
+        - name: linux-network-latency-r9l
+          identity: linux-network-latency
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: DURATION
+              value: "120"
+            - name: NETWORK_LATENCY
+              value: 200
+            - name: DESTINATION_HOSTS
+              value: <+input>
+          authEnabled: false
+        - name: linux-cpu-stress-ckj
+          identity: linux-cpu-stress
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: LOAD
+              value: 80
+            - name: WORKERS
+              value: 2
+            - name: DURATION
+              value: "120"
+          authEnabled: false
+        - name: linux-network-loss-cha
+          identity: linux-network-loss
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: DURATION
+              value: "120"
+            - name: NETWORK_PACKET_LOSS_PERCENTAGE
+              value: 30
+            - name: DESTINATION_HOSTS
+              value: <+input>
+          authEnabled: false
+        - name: linux-network-corruption-jdq
+          identity: linux-network-corruption
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: DURATION
+              value: "120"
+            - name: NETWORK_PACKET_CORRUPTION_PERCENTAGE
+              value: 10
+            - name: DESTINATION_HOSTS
+              value: <+input>
+          authEnabled: false
+        - name: linux-memory-stress-3ub
+          identity: linux-memory-stress
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: WORKERS
+              value: 2
+            - name: DURATION
+              value: "120"
+            - name: MEMORY
+              value: 75%
+          authEnabled: false
+        - name: linux-disk-io-stress-ywa
+          identity: linux-disk-io-stress
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: FILE_SYSTEM_UTILISATION
+              value: 80%
+            - name: WORKERS
+              value: 2
+            - name: DURATION
+              value: "120"
+          authEnabled: false
+        - name: linux-time-chaos-m7z
+          identity: linux-time-chaos
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: DURATION
+              value: "120"
+            - name: OFFSET
+              value: +300s
+          authEnabled: false
+        - name: linux-network-loss-n81
+          identity: linux-network-loss
+          revision: v1
+          isEnterprise: true
+          values:
+            - name: DURATION
+              value: "120"
+            - name: NETWORK_PACKET_LOSS_PERCENTAGE
+              value: 30
+            - name: DESTINATION_HOSTS
+              value: <+input>
+          authEnabled: false
+    vertices:
+        - name: v-8bz
+          start:
+            faults:
+                - name: linux-network-latency-8b0
+          end: {}
+        - name: v-rar
+          start:
+            faults:
+                - name: linux-network-latency-r9l
+          end:
+            faults:
+                - name: linux-network-latency-8b0
+        - name: v-clj
+          start:
+            faults:
+                - name: linux-cpu-stress-ckj
+          end:
+            faults:
+                - name: linux-network-latency-r9l
+        - name: v-cie
+          start:
+            faults:
+                - name: linux-network-loss-cha
+          end:
+            faults:
+                - name: linux-cpu-stress-ckj
+        - name: v-jer
+          start:
+            faults:
+                - name: linux-network-corruption-jdq
+          end:
+            faults:
+                - name: linux-network-loss-cha
+        - name: v-3va
+          start:
+            faults:
+                - name: linux-memory-stress-3ub
+          end:
+            faults:
+                - name: linux-network-corruption-jdq
+        - name: v-yxe
+          start:
+            faults:
+                - name: linux-disk-io-stress-ywa
+          end:
+            faults:
+                - name: linux-memory-stress-3ub
+        - name: v-m98
+          start:
+            faults:
+                - name: linux-time-chaos-m7z
+          end:
+            faults:
+                - name: linux-disk-io-stress-ywa
+        - name: v-n95
+          start:
+            faults:
+                - name: linux-network-loss-n81
+          end:
+            faults:
+                - name: linux-time-chaos-m7z
+        - name: v-end
+          start: {}
+          end:
+            faults:
+                - name: linux-network-loss-n81
+    cleanupPolicy: delete
+revision: v1
+isDefault: true
