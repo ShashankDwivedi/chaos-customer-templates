@@ -1,0 +1,46 @@
+identity: dynatrace-grail-error-rate
+name: dynatrace-grail-error-rate
+description: ""
+tags: []
+hubRef: CustomerTemplates
+type: apmProbe
+infrastructureType: Kubernetes
+probeProperties:
+    apmProbe:
+        comparator:
+            type: float
+            value: <+input>
+            criteria: <=
+        type: Dynatrace
+        dynatraceApmProbeInputs:
+            connectorID: <+input>
+            durationInMin: <+input>
+            queryType: grail
+            dqlQuery: |-
+                timeseries
+                  fails = sum(dt.service.request.failure_count),
+                  reqs = sum(dt.service.request.count),
+                  by: { dt.entity.service }
+                | filter dt.entity.service == "<+probe.variables.dynatrace_service_name>"
+                | fieldsAdd error_rate = fails / reqs
+                | fields error_rate
+                | summarize probe_value = arrayAvg(error_rate)
+            aggregation: mean
+runProperties:
+    timeout: 90s
+    interval: 5s
+    attempt: 3
+    pollingInterval: 30s
+    initialDelay: 5s
+    verbosity: debug
+variables:
+    - name: dynatrace_service_name
+      value: <+input>
+      type: String
+      required: true
+revision: 0
+ruleDetails:
+    isenterprise: false
+    ruleidentity: ""
+isDefault: false
+isRemoved: false
